@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { createTask, toggleTask, removeTask, filterTasks, countRemaining } from './lib/todo'
+import { track } from './lib/analytics'
 import { loadTasks } from './lib/storage'
 
 const filters = { all: 'Tất cả', active: 'Chưa xong', done: 'Đã xong' }
@@ -22,10 +23,12 @@ export default function App() {
     try {
       task = createTask(title)
     } catch (err) {
+      track('task_invalid', { reason: title.trim() ? 'too_long' : 'empty' })
       setError(err.message)
       return
     }
     save([task, ...tasks])
+    track('add_task', { title_length: task.title.length })
     setTitle('')
     setError('')
     if (filter === 'done') setFilter('all')
@@ -51,7 +54,10 @@ export default function App() {
       </form>
       <nav aria-label="Lọc công việc">
         {Object.entries(filters).map(([key, label]) =>
-          <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}
+          <button key={key} aria-pressed={filter === key} onClick={() => {
+            if (key !== filter) track('change_filter', { filter: key })
+            setFilter(key)
+          }}>{label}</button>)}
       </nav>
       {visible.length === 0 && <div className="empty">
         <svg width="88" height="74" viewBox="0 0 88 74" fill="none" aria-hidden="true">
@@ -67,9 +73,15 @@ export default function App() {
       </div>}
       <ul>{visible.map(task => <li key={task.id}>
         <label><input type="checkbox" checked={task.done}
-          onChange={() => save(toggleTask(tasks, task.id))} />
+          onChange={() => {
+            save(toggleTask(tasks, task.id))
+            if (!task.done) track('complete_task')
+          }} />
           <span>{task.title}</span></label>
-        <button className="delete" onClick={() => save(removeTask(tasks, task.id))}>Xóa</button>
+        <button className="delete" onClick={() => {
+          save(removeTask(tasks, task.id))
+          track('delete_task', { was_done: task.done })
+        }}>Xóa</button>
       </li>)}</ul>
     </section>
     {new URLSearchParams(location.search).get('debug') === '1' &&
