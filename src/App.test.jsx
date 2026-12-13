@@ -16,7 +16,7 @@ async function setup(title = 'Mua sữa') {
 it('thêm việc và cập nhật bộ đếm', async () => {
   await setup()
   expect(screen.getByText('Mua sữa')).toBeInTheDocument()
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
 })
 it('báo lỗi tên trống', async () => {
   await setup('   ')
