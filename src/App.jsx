@@ -35,7 +35,7 @@ export default function App() {
   }
 
   return <main>
-    <header><strong><i>✓</i> Gọn</strong>
+    <header>
       <time>{new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' })}</time>
     </header>
     <section>
