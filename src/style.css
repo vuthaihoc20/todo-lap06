@@ -1,0 +1,32 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f4f6ef; color: #173e34; font: 16px/1.5 system-ui, sans-serif }
+main { width: min(710px, 94%); margin: 6vh auto }
+header, .heading, .entry, nav, li, li label, strong { display: flex; align-items: center; gap: 12px }
+header, .heading, li { justify-content: space-between }
+header { margin: 0 6px 26px }
+strong { font-size: 25px; letter-spacing: -1px }
+i { font-style: normal; display: grid; place-items: center; background: #17654e; color: white; width: 38px; border-radius: 12px; transform: rotate(-7deg) }
+time, .empty { color: #577168; font-size: 14px }
+time::first-letter { text-transform: uppercase }
+section { padding: clamp(18px,5vw,40px); background: white; border-radius: 24px; box-shadow: 0 12px 42px #284b3810; border: 1px solid #dfe6dc }
+.heading { flex-wrap: wrap; margin-bottom: 28px }
+h1 { font-size: clamp(23px,5vw,32px); letter-spacing: -1px; margin: 0 }
+[role=status] { background: #fff1cf; color: #735214; padding: 5px 12px; border-radius: 30px; font-size: 14px; font-weight: 600 }
+form label { font-size: 14px; font-weight: 600 }
+.entry { margin-top: 8px }
+input, button { font: inherit }
+#title { min-width: 0; flex: 1; border: 1px solid #cbd7d0; border-radius: 11px; padding: 12px }
+button { cursor: pointer; color: #536b63; background: transparent; border: none; border-radius: 10px; padding: 9px 13px; font-weight: 600; font-size: 14px }
+button:hover, [aria-pressed=true] { background: #e4f2e8; color: #12543e }
+.add { padding: 13px 18px; background: #17654e; color: white; font-size: 16px }
+.add:hover { background: #104b39; color: white }
+nav { border-bottom: 1px solid #e4ebe6; padding: 26px 0 14px; gap: 3px }
+.empty { text-align: center; padding: 44px 0 20px }
+ul { padding: 0; margin: 0 }
+li { padding: 12px 0; border-bottom: 1px solid #edf1ee }
+li label { cursor: pointer; overflow-wrap: anywhere; flex: 1; min-width: 0 }
+[type=checkbox] { accent-color: #17654e; width: 20px; height: 20px; flex-shrink: 0 }
+:checked + span { text-decoration: line-through; color: #63766e }
+.delete, [role=alert] { color: #ad3932; font-size: 14px }
+.delete:hover { background: #fff1ef }
+@media(max-width: 480px) { button { padding-inline: 8px } .add { padding-inline: 12px } .add b { display: none } }
