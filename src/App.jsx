@@ -72,5 +72,7 @@ export default function App() {
         <button className="delete" onClick={() => save(removeTask(tasks, task.id))}>Xóa</button>
       </li>)}</ul>
     </section>
+    {new URLSearchParams(location.search).get('debug') === '1' &&
+      <button onClick={() => { throw new Error('Lỗi thử Crashlytics') }}>Gây lỗi thử</button>}
   </main>
 }
