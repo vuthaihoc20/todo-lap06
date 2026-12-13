@@ -19,3 +19,6 @@ test('giữ trạng thái sau khi tải lại', async ({page}) => {
   await page.reload()
   await expect(page.getByRole('checkbox', {name:'Nộp báo cáo'})).toBeChecked()
 })
+test('tiêu đề nhận diện ứng dụng', async ({page}) => {
+  await expect(page).toHaveTitle('Gọn | Công việc của tôi')
+})
